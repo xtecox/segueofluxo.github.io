@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Segue o Fluxo – Cartas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .card {
+      background: #111827;
+      border-radius: 24px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      border: 1px solid rgba(148,163,184,0.3);
+    }
+
+    .title {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,118,110,0.2);
+      color: #a5f3fc;
+      border: 1px solid rgba(34,211,238,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .counter {
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+
+    .question {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+
+    .options {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .option {
+      padding: 8px 10px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      background: rgba(31,41,55,0.9);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .option-label {
+      font-size: 0.8rem;
+      opacity: 0.6;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    button {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+      box-shadow: none;
+      filter: brightness(0.95);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      box-shadow: 0 10px 25px rgba(34,197,94,0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(31,41,55,0.95);
+      color: #e5e7eb;
+      border: 1px solid rgba(148,163,184,0.6);
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 0.7rem;
+      text-align: center;
+      color: #6b7280;
+    }
+
+    @media (max-width: 400px) {
+      .question {
+        font-size: 1rem;
+      }
+      .card {
+        padding: 16px 14px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="title">Segue o Fluxo</div>
+      <div class="subtitle">Mostre a carta para o grupo e todo mundo responde ao mesmo tempo.</div>
+
+      <div class="tag-row">
+        <div class="chip" id="tipoTag">Geral</div>
+        <div class="counter" id="counter">Carta 1 de 50</div>
+      </div>
+
+      <div class="question" id="pergunta">
+        Toque em “Nova carta” para começar a rodada.
+      </div>
+
+      <ul class="options" id="opcoes">
+        <!-- opções aparecem aqui -->
+      </ul>
+
+      <div class="buttons">
+        <button class="btn-secondary" id="btnReembaralhar" type="button">
+          Reembaralhar
+        </button>
+        <button class="btn-primary" id="btnNova" type="button">
+          Nova carta
+        </button>
+      </div>
+    </div>
+    <div class="footer">
+      Use no modo paisagem ou retrato. Cada toque mostra a próxima carta do baralho.
+    </div>
+  </div>
+
+  <script>
+    const cards = [
+      {"id":1,"tipo":"geral","pergunta":"Qual é o melhor jeito de começar o dia?","opcoes":["Tomar café","Dormir mais 10 minutos","Checar o celular","Tomar banho"]},
+      {"id":2,"tipo":"geral","pergunta":"Qual superpoder a maioria escolheria?","opcoes":["Ficar invisível","Voar","Ler mentes","Superforça"]},
+      {"id":3,"tipo":"geral","pergunta":"Qual comida agrada mais gente?","opcoes":["Pizza","Hambúrguer","Massa","Sushi"]},
+      {"id":4,"tipo":"geral","pergunta":"O que é mais irritante?","opcoes":["Barulho de mastigação","Notificação sem parar","Trânsito parado","Obra do vizinho"]},
+      {"id":5,"tipo":"geral","pergunta":"Qual é o melhor animal de estimação?","opcoes":["Cachorro","Gato","Peixe","Coelho"]},
+      {"id":6,"tipo":"situação","pergunta":"Você encontra 100 reais na rua. A maioria…","opcoes":["Guarda","Procura o dono","Doa","Gasta na hora"]},
+      {"id":7,"tipo":"situação","pergunta":"O elevador demora muito. A maioria…","opcoes":["Aperta o botão de novo","Pega o celular","Reclama","Sobe de escada"]},
+      {"id":8,"tipo":"situação","pergunta":"Chove no dia do passeio. A maioria…","opcoes":["Cancela o passeio","Vai mesmo assim","Muda o lugar","Remarca"]},
+      {"id":9,"tipo":"comparação","pergunta":"O que é mais provável esquecer ao sair de casa?","opcoes":["Chave","Carteira","Celular","Garrafa de água"]},
+      {"id":10,"tipo":"comparação","pergunta":"O que as pessoas acham mais difícil?","opcoes":["Acordar cedo","Fazer dieta","Economizar dinheiro","Organizar a casa"]},
+      {"id":11,"tipo":"infantil","pergunta":"Qual desenho a maioria escolheria ver?","opcoes":["Frozen","Patrulha Canina","Peppa Pig","Moana"]},
+      {"id":12,"tipo":"infantil","pergunta":"O que é mais divertido?","opcoes":["Brincar no parquinho","Andar de bicicleta","Pintar","Ver desenho"]},
+      {"id":13,"tipo":"infantil","pergunta":"Qual princesa a maioria escolheria?","opcoes":["Elsa","Moana","Anna","Rapunzel"]},
+      {"id":14,"tipo":"infantil","pergunta":"Qual brincadeira é mais popular?","opcoes":["Esconde-esconde","Pega-pega","Queimada","Amarelinha"]},
+      {"id":15,"tipo":"infantil","pergunta":"Qual pet as crianças preferem?","opcoes":["Cachorrinho","Gatinho","Hamster","Peixinho"]},
+      {"id":16,"tipo":"dilema","pergunta":"Você só pode ter uma coisa por uma semana. A maioria escolheria…","opcoes":["Wi-Fi rápido","Comida muito boa","Silêncio total","Dormir 10h por noite"]},
+      {"id":17,"tipo":"dilema","pergunta":"Se tivesse que abrir mão de um deles, a maioria largaria…","opcoes":["Doce","Salgado","Refrigerante","Série favorita"]},
+      {"id":18,"tipo":"dilema","pergunta":"Você ganha uma viagem. A maioria prefere…","opcoes":["Praia","Cidade grande","Montanha","Parque de diversões"]},
+      {"id":19,"tipo":"rápida","pergunta":"Qual é mais importante num amigo?","opcoes":["Sinceridade","Lealdade","Bom humor","Estar sempre disponível"]},
+      {"id":20,"tipo":"rápida","pergunta":"Num domingo perfeito, a maioria…","opcoes":["Fica em casa","Sai com amigos","Vai à praia","Coloca séries em dia"]},
+      {"id":21,"tipo":"geral","pergunta":"O que as pessoas mais usam para se atrasar?","opcoes":["Trânsito","Acordei tarde","Perdi a hora","Outro compromisso"]},
+      {"id":22,"tipo":"geral","pergunta":"O melhor lanche da tarde é…","opcoes":["Bolo","Pão com manteiga","Fruta","Biscoito"]},
+      {"id":23,"tipo":"geral","pergunta":"Qual música a maioria curte mais?","opcoes":["Pop","Rock","Sertanejo","Funk"]},
+      {"id":24,"tipo":"geral","pergunta":"O que a maioria faz antes de dormir?","opcoes":["Mexer no celular","Ver série","Ler","Conversar"]},
+      {"id":25,"tipo":"geral","pergunta":"O que é mais difícil de organizar?","opcoes":["Armário de roupas","Cozinha","Documentos","Brinquedos"]},
+      {"id":26,"tipo":"situação","pergunta":"Você está numa festa e não conhece ninguém. A maioria…","opcoes":["Procura alguém conhecido","Fica no celular","Vai embora cedo","Puxa conversa com alguém"]},
+      {"id":27,"tipo":"situação","pergunta":"Acabou a luz em casa. A maioria…","opcoes":["Acende vela","Vai dormir","Sai de casa","Fica reclamando"]},
+      {"id":28,"tipo":"situação","pergunta":"Fila enorme no mercado. A maioria…","opcoes":["Fica na fila","Procura outro caixa","Desiste e vai embora","Compra menos coisas"]},
+      {"id":29,"tipo":"comparação","pergunta":"O que dá mais preguiça?","opcoes":["Lavar louça","Passar roupa","Limpar banheiro","Arrumar cama"]},
+      {"id":30,"tipo":"comparação","pergunta":"O que a maioria preferiria aprender?","opcoes":["Tocar um instrumento","Falar outro idioma","Cozinhar bem","Desenhar"]},
+      {"id":31,"tipo":"infantil","pergunta":"Qual é o melhor dia da semana para uma criança?","opcoes":["Sábado","Domingo","Sexta-feira","Feriado"]},
+      {"id":32,"tipo":"infantil","pergunta":"O que a maioria prefere na escola?","opcoes":["Recreio","Educação física","Artes","Informática"]},
+      {"id":33,"tipo":"infantil","pergunta":"Qual brinquedo faz mais sucesso?","opcoes":["Lego / blocos","Boneca / boneco","Carrinho","Jogo de tabuleiro"]},
+      {"id":34,"tipo":"infantil","pergunta":"O melhor passeio em família é…","opcoes":["Parque","Praia","Shopping","Cinema"]},
+      {"id":35,"tipo":"infantil","pergunta":"Se pudesse escolher um poder mágico, a maioria escolheria…","opcoes":["Soltar gelo como a Elsa","Voar","Ficar invisível","Falar com animais"]},
+      {"id":36,"tipo":"dilema","pergunta":"Você só pode assistir UMA coisa por um mês. A maioria escolhe…","opcoes":["Filmes","Séries","YouTube","Desenhos animados"]},
+      {"id":37,"tipo":"dilema","pergunta":"Você tem pouco dinheiro sobrando. A maioria gasta com…","opcoes":["Comida especial","Lazer","Presentes","Guardar para depois"]},
+      {"id":38,"tipo":"dilema","pergunta":"Trabalhar menos e ganhar menos, ou trabalhar mais e ganhar mais? A maioria…","opcoes":["Trabalha menos","Trabalha mais"]},
+      {"id":39,"tipo":"rápida","pergunta":"Qual hábito saudável é mais fácil manter?","opcoes":["Beber água","Dormir bem","Fazer exercícios","Comer melhor"]},
+      {"id":40,"tipo":"rápida","pergunta":"Num jogo de tabuleiro, a maioria prefere…","opcoes":["Ganhar de qualquer jeito","Ganhar mas sem trapacear","Só se divertir","Nem se importar com o resultado"]},
+      {"id":41,"tipo":"geral","pergunta":"O melhor jeito de viajar é…","opcoes":["Carro","Avião","Ônibus","Trem"]},
+      {"id":42,"tipo":"geral","pergunta":"O que dá mais medo?","opcoes":["Altura","Aranha","Escuro","Falar em público"]},
+      {"id":43,"tipo":"geral","pergunta":"O que a maioria faria com um dia livre?","opcoes":["Dormir","Sair para passear","Colocar tarefas em dia","Ver amigos/família"]},
+      {"id":44,"tipo":"situação","pergunta":"Seu celular fica sem bateria na rua. A maioria…","opcoes":["Procura tomada","Pede carregador emprestado","Volta pra casa","Fica desconectado mesmo"]},
+      {"id":45,"tipo":"situação","pergunta":"Você chega cedo demais a um compromisso. A maioria…","opcoes":["Fica esperando","Dá uma volta","Entra em algum lugar pra comer","Manda mensagem reclamando"]},
+      {"id":46,"tipo":"comparação","pergunta":"O que a maioria acha mais chato?","opcoes":["Reunião longa","Fila de banco","Esperar resultado de exame","Arrumar a casa"]},
+      {"id":47,"tipo":"comparação","pergunta":"Em qual rede social a maioria passa mais tempo?","opcoes":["WhatsApp","Instagram","TikTok","YouTube"]},
+      {"id":48,"tipo":"infantil","pergunta":"Na festa de aniversário, o que é mais importante?","opcoes":["Bolo","Brincadeiras","Presentes","Decoração"]},
+      {"id":49,"tipo":"infantil","pergunta":"Qual é o melhor super-herói para a maioria?","opcoes":["Homem-Aranha","Homem de Ferro","Mulher-Maravilha","Capitão América"]},
+      {"id":50,"tipo":"rápida","pergunta":"Você prefere…","opcoes":["Praia","Montanha","Campo","Cidade grande"]}
+    ];
+
+    const perguntaEl = document.getElementById("pergunta");
+    const opcoesEl = document.getElementById("opcoes");
+    const tipoTagEl = document.getElementById("tipoTag");
+    const counterEl = document.getElementById("counter");
+    const btnNova = document.getElementById("btnNova");
+    const btnReembaralhar = document.getElementById("btnReembaralhar");
+
+    let ordem = [];
+    let posicaoAtual = -1;
+
+    function embaralharOrdem() {
+      ordem = cards.map((_, idx) => idx);
+      for (let i = ordem.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ordem[i], ordem[j]] = [ordem[j], ordem[i]];
+      }
+      posicaoAtual = -1;
+      counterEl.textContent = `Baralho embaralhado (${cards.length} cartas)`;
+    }
+
+    function tipoLabel(tipo) {
+      const mapa = {
+        "geral": "Geral",
+        "infantil": "Infantil",
+        "situação": "Situação",
+        "comparação": "Comparação",
+        "dilema": "Dilema",
+        "rápida": "Rápida"
+      };
+      return mapa[tipo] || tipo;
+    }
+
+    function mostrarCarta() {
+      if (ordem.length === 0) {
+        embaralharOrdem();
+      }
+
+      posicaoAtual++;
+      if (posicaoAtual >= ordem.length) {
+        // recomeça um novo baralho embaralhado
+        embaralharOrdem();
+        posicaoAtual = 0;
+      }
+
+      const idx = ordem[posicaoAtual];
+      const carta = cards[idx];
+
+      tipoTagEl.textContent = tipoLabel(carta.tipo);
+      perguntaEl.textContent = carta.pergunta;
+
+      opcoesEl.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+
+      carta.opcoes.forEach((op, i) => {
+        const li = document.createElement("li");
+        li.className = "option";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "option-label";
+        labelSpan.textContent = labels[i] || "";
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = op;
+
+        li.appendChild(labelSpan);
+        li.appendChild(textSpan);
+        opcoesEl.appendChild(li);
+      });
+
+      counterEl.textContent = `Carta ${posicaoAtual + 1} de ${cards.length}`;
+    }
+
+    btnNova.addEventListener("click", mostrarCarta);
+    btnReembaralhar.addEventListener("click", () => {
+      embaralharOrdem();
+      mostrarCarta();
+    });
+
+    // inicia já com baralho embaralhado
+    embaralharOrdem();
+  </script>
+</body>
+</html>
